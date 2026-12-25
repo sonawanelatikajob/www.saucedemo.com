@@ -4,11 +4,15 @@ import Utils.Utils;
 import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
 
 public class BasePage {
@@ -17,8 +21,6 @@ public class BasePage {
     Utils utils = new Utils();
     public WebDriver initializer()
     {
-       // WebDriver driver = new ChromeDriver();
-
         String browser;
         if (StringUtils.isBlank(System.getProperty("browser"))) {
             browser = utils.getvalue("browser");
@@ -28,15 +30,44 @@ public class BasePage {
         }
 
         if (browser.equals("chrome")) {
-            driver = new ChromeDriver();
+            driver = new ChromeDriver(prepareBrowserOptionChrome());
         } else if (browser.equals("edge")){
-            driver = new EdgeDriver();
+            driver = new EdgeDriver(prepareBrowserOptionEdge());
             // execute on other browser
         }
         // To maximize window
         driver.manage().window().maximize();
         driver.get(geturl());
         return driver;
+    }
+
+
+    public ChromeOptions prepareBrowserOptionChrome()
+    {
+        ChromeOptions options = new ChromeOptions();
+
+        Map<String, Object> prefs = new HashMap<>();
+
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+
+        options.setExperimentalOption("prefs", prefs);
+        return options;
+    }
+
+
+    public EdgeOptions prepareBrowserOptionEdge()
+    {
+        EdgeOptions options = new EdgeOptions();
+
+        Map<String, Object> prefs = new HashMap<>();
+
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+
+        options.setExperimentalOption("prefs", prefs);
+        return options;
     }
     public String geturl()
     {

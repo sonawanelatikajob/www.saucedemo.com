@@ -1,6 +1,7 @@
 package WrapperMethod;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -10,6 +11,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class WrapperClass {
+    public WebDriver driver;
+     public WrapperClass(WebDriver driver ){
+          this.driver=driver;
+      }
     public void clickOnElement(WebElement element) {
         element.click(); // selenium method
     }
@@ -40,7 +45,22 @@ public class WrapperClass {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         wait.until(ExpectedConditions.visibilityOfElementLocated(by));
     }
+    public void waitForHomePage(WebDriver driver,String url)
+    {
+        WebDriverWait wait = new WebDriverWait(driver,
+                Duration.ofSeconds(10));
 
+        wait.until(ExpectedConditions.urlToBe(url));
+    }
+    public void waitfor3secjavaScriptExecuter(WebDriver driver)
+    {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeAsyncScript(
+                "var callback = arguments[arguments.length - 1];" +
+                        "setTimeout(callback, 3000);"
+        );
+    }
     /**
      * This method used to move to given element.
      * @param element element

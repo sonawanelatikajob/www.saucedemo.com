@@ -2,11 +2,17 @@ package Base;
 
 import Utils.Utils;
 import org.apache.commons.lang3.StringUtils;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,72 +22,82 @@ import java.util.Map;
 import java.util.Properties;
 
 public class BasePage {
-    public static WebDriver driver;
+    public WebDriver driver;
+    public BasePage(WebDriver driver ){
+        this.driver=driver;
 
-    Utils utils = new Utils();
-    public WebDriver initializer()
+    }
+    public void clickOnElement(WebElement element) {
+        element.click(); // selenium method
+    }
+
+    /**
+     * This method to enter text in given element.
+     * @param element input
+     */
+    public void setText(WebElement element, String input) {
+        element.sendKeys(input);
+    }
+
+    /**
+     * This method used to verify element is displayed or not.
+     * @param element element
+     * @return true if displayed else false
+     */
+    public boolean isElementDisplayed(WebElement element) {
+        return element.isDisplayed();
+    }
+
+    /**
+     * This method used to wait for given element to be visible.
+     * @param by by
+     * @param driver driver
+     */
+    public void waitForElementToVisible(By by, WebDriver driver) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+    }
+    public void waitForHomePage(WebDriver driver,String url)
     {
-        String browser;
-        if (StringUtils.isBlank(System.getProperty("browser"))) {
-            browser = utils.getvalue("browser");
-        } else {
-            browser = System.getProperty("browser");
-            System.out.println(browser);
-        }
+        WebDriverWait wait = new WebDriverWait(driver,
+                Duration.ofSeconds(10));
 
-        if (browser.equals("chrome")) {
-            driver = new ChromeDriver(prepareBrowserOptionChrome());
-        } else if (browser.equals("edge")){
-            driver = new EdgeDriver(prepareBrowserOptionEdge());
-            // execute on other browser
-        }
-        // To maximize window
-        driver.manage().window().maximize();
-        driver.get(geturl());
-        return driver;
+        wait.until(ExpectedConditions.urlToBe(url));
     }
-
-
-    public ChromeOptions prepareBrowserOptionChrome()
+    public void waitfor3secjavaScriptExecuter(WebDriver driver)
     {
-        ChromeOptions options = new ChromeOptions();
+        JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        Map<String, Object> prefs = new HashMap<>();
-
-        prefs.put("credentials_enable_service", false);
-        prefs.put("profile.password_manager_enabled", false);
-        prefs.put("profile.password_manager_leak_detection", false);
-
-        options.setExperimentalOption("prefs", prefs);
-        return options;
+        js.executeAsyncScript(
+                "var callback = arguments[arguments.length - 1];" +
+                        "setTimeout(callback, 3000);"
+        );
+    }
+    /**
+     * This method used to move to given element.
+     * @param element element
+     * @param driver driver
+     */
+    public void moveToElement(WebElement element, WebDriver driver) {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element).perform();
     }
 
-
-    public EdgeOptions prepareBrowserOptionEdge()
+    /**
+     * This method used to move to given element and click.
+     * @param element element
+     * @param driver driver
+     */
+    public void moveToElementAndClick(WebElement element, WebDriver driver) {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element).click().build().perform();
+    }
+    public WebElement getElementByXpath(WebDriver driver,String path)
     {
-        EdgeOptions options = new EdgeOptions();
-
-        Map<String, Object> prefs = new HashMap<>();
-
-        prefs.put("credentials_enable_service", false);
-        prefs.put("profile.password_manager_enabled", false);
-
-        options.setExperimentalOption("prefs", prefs);
-        return options;
-    }
-    public String geturl()
-    {
-
-        return utils.getvalue("url");
+        return driver.findElement(By.xpath(path));
     }
 
-    // @AfterSuite(alwaysRun = true)
-    public void tearDown() {
 
-        if (driver != null) {
-            driver.quit();
-        }
-    }
 
 
 

@@ -6,12 +6,7 @@ import org.testng.annotations.Test;
 
 public class HomePage
 {
-    @BeforeMethod
-     public void test()
-    {
-      BasePage page= new BasePage();
-      page.initializer();
-    }
+
     @Test
     public  void print()
     {

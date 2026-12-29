@@ -6,7 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-public class LoginPage extends WrapperClass {
+public class LoginPage extends BasePage {
 
     Utils utils = new Utils();
     public LoginPage(WebDriver driver)

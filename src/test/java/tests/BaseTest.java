@@ -14,19 +14,16 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.*;
 
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
 public class BaseTest {
-public  WebDriver driver;
+public static WebDriver driver;
 
- @BeforeClass
+    @BeforeSuite
     public void setup()
     {
         driver= initializer();
@@ -89,10 +86,11 @@ public  WebDriver driver;
     }
 
     // @AfterSuite(alwaysRun = true)
-    @AfterClass
+    @AfterSuite
     public void tearDown() {
-
+          BasePage basepage =new BasePage(driver);
         if (driver != null) {
+            basepage.waitfor3secjavaScriptExecuter(driver);
             driver.quit();
         }
     }

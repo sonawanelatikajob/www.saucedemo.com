@@ -8,13 +8,13 @@ import org.testng.annotations.Test;
 
 import java.sql.SQLOutput;
 
-public class CartTest extends BaseTest{
+public class CartTest extends InventoryTest{
 
-    @Test
+    @Test(groups = "carttest", dependsOnGroups = "inventory")
     public void cartTester()
     {
-        new LoginPage(driver).loginPage();
-        new InventoryPage(driver).addToCart();
+       /* new LoginPage(driver).loginPage();
+        new InventoryPage(driver).addToCart();*/
         new CartPage(driver).cartChecker();
         Assert.assertEquals(InventoryPage.productName,CartPage.cartName);
         Assert.assertEquals(InventoryPage.productDescription,CartPage.cartDescription);

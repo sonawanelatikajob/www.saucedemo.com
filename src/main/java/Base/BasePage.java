@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Properties;
 
 public class BasePage {
-    public WebDriver driver;
+    protected WebDriver driver;
     public BasePage(WebDriver driver ){
         this.driver=driver;
 
@@ -72,6 +72,7 @@ public class BasePage {
                 "var callback = arguments[arguments.length - 1];" +
                         "setTimeout(callback, 3000);"
         );
+
     }
     /**
      * This method used to move to given element.
@@ -95,6 +96,10 @@ public class BasePage {
     public WebElement getElementByXpath(WebDriver driver,String path)
     {
         return driver.findElement(By.xpath(path));
+    }
+    public WebElement getElementById(WebDriver driver,String id)
+    {
+        return driver.findElement(By.id(id));
     }
 
 
